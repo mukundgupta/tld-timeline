@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Evolution of Games</title>
+    <style>
+      :root {
+        --radius: 18px;
+        --card-h: 82vh;
+        --card-w-desktop: 70vw;
+        --gap: 24px;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        color: #fff;
+        background: #0b0f1a;
+      }
+
+      /* Header */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        width: 100%;
+        padding: 16px 20px;
+        backdrop-filter: blur(8px);
+        background: linear-gradient(
+          to bottom,
+          rgba(10, 14, 25, 0.8),
+          rgba(10, 14, 25, 0)
+        );
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      header h1 {
+        font-size: 1.25rem;
+        letter-spacing: 0.02em;
+      }
+
+      /* Parallax hero */
+      .hero {
+        position: relative;
+        height: 48vh;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+        text-align: center;
+      }
+      .hero-bg {
+        position: absolute;
+        inset: -20vh 0 0 0; /* oversized for movement */
+        background-image: url("https://upload.wikimedia.org/wikipedia/commons/3/3e/Chess_board_opening_staunton.jpg");
+        background-size: cover;
+        background-position: center;
+        filter: brightness(0.45) saturate(1.1);
+        will-change: transform;
+        transform: translateY(0);
+      }
+      .hero h2 {
+        position: relative;
+        z-index: 1;
+        font-size: clamp(1.5rem, 4vw, 2.5rem);
+        text-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+      }
+      .sub {
+        opacity: 0.85;
+        margin-top: 8px;
+        font-size: 0.95rem;
+      }
+
+      /* Cards row (desktop = horizontal; mobile = vertical) */
+      .cards {
+        display: flex;
+        gap: var(--gap);
+        padding: 24px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+      }
+      .card {
+        flex: 0 0 var(--card-w-desktop);
+        height: var(--card-h);
+        position: relative;
+        border-radius: var(--radius);
+        overflow: hidden;
+        scroll-snap-align: center;
+        cursor: pointer;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+        background: #121826;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+      .card:hover {
+        transform: scale(1.02);
+        box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55);
+      }
+      .card .bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: brightness(0.6);
+        transform: scale(1);
+        transition: transform 0.35s ease;
+        will-change: transform;
+      }
+      .card:hover .bg {
+        transform: scale(1.05);
+      }
+      .card .overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.6),
+          rgba(0, 0, 0, 0.1) 60%,
+          rgba(0, 0, 0, 0)
+        );
+        pointer-events: none;
+      }
+      .card .content {
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .tag {
+        align-self: flex-start;
+        font-size: 0.75rem;
+        letter-spacing: 0.06em;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(4px);
+      }
+      .title {
+        font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+        font-weight: 700;
+      }
+      .desc {
+        opacity: 0.9;
+        font-size: 0.95rem;
+      }
+
+      /* Mobile: stack vertically with vertical snap */
+      @media (max-width: 768px) {
+        :root {
+          --card-h: 75vh;
+        }
+        .cards {
+          flex-direction: column;
+          overflow-x: hidden;
+          overflow-y: auto;
+          scroll-snap-type: y mandatory;
+        }
+        .card {
+          flex: 0 0 auto;
+          width: 92vw;
+          margin: 0 auto;
+          scroll-snap-align: start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Evolution of Games: Category Select</h1>
+    </header>
+
+    <!-- Parallax hero -->
+    <section class="hero">
+      <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
+      <div>
+        <h2>Board Games → Video Games</h2>
+        <div class="sub">Pick a timeframe to dive into its timeline</div>
+      </div>
+    </section>
+
+    <!-- Category cards -->
+    <section class="cards" aria-label="Timeframe categories">
+      <!-- BOARD / ANCIENT -->
+      <article class="card" data-href="board.html">
+        <img class="bg" alt="" src="/start.jpeg" alt="Board Games" />
+        <div class="overlay"></div>
+        <div class="content">
+          <span class="tag">Board / Ancient</span>
+          <div class="title">Origins of Play</div>
+          <div class="desc">Senet and Chess: mechanics before pixels.</div>
+        </div>
+      </article>
+
+      <!-- RETRO -->
+      <article class="card" data-href="retro.html">
+        <img class="bg" alt="" src="/retro.jpeg" />
+        <div class="overlay"></div>
+        <div class="content">
+          <span class="tag">Retro</span>
+          <div class="title">Arcades & 8-bit</div>
+          <div class="desc">Pong, Pac-Man, the golden age of classics.</div>
+        </div>
+      </article>
+
+      <!-- MODERN -->
+      <article class="card" data-href="modern.html">
+        <img class="bg" alt="" src="/modern.jpeg" />
+        <div class="overlay"></div>
+        <div class="content">
+          <span class="tag">Modern</span>
+          <div class="title">HD & Online Worlds</div>
+          <div class="desc">
+            Cinematic narratives, esports, persistent universes.
+          </div>
+        </div>
+      </article>
+
+      <!-- VR + FUTURE -->
+      <article class="card" data-href="future.html">
+        <img class="bg" alt="" src="/vr.jpeg" />
+        <div class="overlay"></div>
+        <div class="content">
+          <span class="tag">VR + Future</span>
+          <div class="title">Immersion & Beyond</div>
+          <div class="desc">
+            Spatial gameplay, haptics, and AI-driven worlds.
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <script>
+      // Lightweight, cross-browser parallax (works on mobile; no background-attachment: fixed)
+      const heroBg = document.getElementById("heroBg");
+      const parallaxStrength = 0.25; // lower = subtler movement
+      function updateParallax() {
+        const y = window.scrollY * parallaxStrength;
+        heroBg.style.transform = `translateY(${y}px)`;
+      }
+      updateParallax();
+      window.addEventListener("scroll", updateParallax, { passive: true });
+
+      // Card clicks → navigate (set your real targets)
+      document.querySelectorAll(".card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const href = card.dataset.href || "#";
+          window.location.href = href; // replace with your actual pages if needed
+        });
+      });
+    </script>
+  </body>
+</html>
